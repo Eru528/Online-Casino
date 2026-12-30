@@ -15,7 +15,7 @@ import { CoinPackage } from '@shared/schema';
 
 
 
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
+const stripePromise = import.meta.env.VITE_STRIPE_PUBLIC_KEY ? loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY) : null;
 
 interface CheckoutFormProps {
   clientSecret: string;
